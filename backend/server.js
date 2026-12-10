@@ -51,7 +51,7 @@ const products = [
 ];
 
 app.get("/api/health", (req, res) => {
-  res.json({ status: "healthy", application: "ShopEase API" });
+  res.json({ status: "healthy", application: "ShopEase E-Commerce DevOps" });
 });
 
 app.get("/api/products", (req, res) => {
