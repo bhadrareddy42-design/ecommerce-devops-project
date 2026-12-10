@@ -28,10 +28,10 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        ssh -i "$SSH_KEY" \
-                          -o BatchMode=yes \
-                          -o StrictHostKeyChecking=accept-new \
-                          ubuntu@172-31-38-45 \
+                       ssh -i "$SSH_KEY" \
+-o BatchMode=yes \
+-o StrictHostKeyChecking=accept-new \
+ubuntu@172.31.38.45
                           'cd /home/ubuntu/ecommerce-project &&
                            git pull origin main &&
                            sudo docker compose up -d --build &&
