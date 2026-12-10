@@ -19,29 +19,29 @@ pipeline {
             }
         }
 
-        stage('Deploy to App EC2') {
-            steps {
-                withCredentials([
-                    sshUserPrivateKey(
-                        credentialsId: 'app-server-ssh',
-                        keyFileVariable: 'SSH_KEY'
-                    )
-                ]) {
-                    sh '''
-                       ssh -i "$SSH_KEY" \
--o BatchMode=yes \
--o StrictHostKeyChecking=accept-new \
-ubuntu@172.31.38.45
-                          'cd /home/ubuntu/ecommerce-project &&
-                           git pull origin main &&
-                           sudo docker compose up -d --build &&
-                           sudo docker compose ps'
-                    '''
-                }
-            }
-        }
 
-        stage('Verify Application') {
+stage('Deploy to App EC2') {
+    steps {
+        withCredentials([
+            sshUserPrivateKey(
+                credentialsId: 'app-server-ssh',
+                keyFileVariable: 'SSH_KEY',
+                usernameVariable: 'SSH_USER'
+            )
+        ]) {
+            sh '''
+                set -e
+
+                echo "Connecting to Application EC2..."
+
+                ssh -i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$SSH_USER@172.31.38.45" 'cd /home/ubuntu/ecommerce-project && git pull origin main && sudo docker compose up -d --build && sudo docker compose ps'
+
+                echo "Deployment completed successfully!"
+            '''
+        }
+    }
+}
+       stage('Verify Application') {
             steps {
                 sh '''
                     echo "Checking application health..."
